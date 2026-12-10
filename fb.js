@@ -1,8 +1,9 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const cfg = {
+export const defaultFirebaseConfig = {
   apiKey: "AIzaSyDZyNK-zG3MYPf4bIXZLqTaFvjvf_LVgEc",
   authDomain: "js-signalcraft.firebaseapp.com",
   projectId: "js-signalcraft",
@@ -12,7 +13,22 @@ const cfg = {
   measurementId: "G-DHK4FZHBNY"
 };
 
-export const app = initializeApp(cfg);
+function resolveSavedConfig() {
+  try {
+    const raw = localStorage.getItem("jssc_firebase_override");
+    if (!raw) return defaultFirebaseConfig;
+    const parsed = JSON.parse(raw);
+    return parsed?.apiKey && parsed?.projectId ? parsed : defaultFirebaseConfig;
+  } catch {
+    return defaultFirebaseConfig;
+  }
+}
+
+export const activeFirebaseConfig = resolveSavedConfig();
+const appName = activeFirebaseConfig.projectId === "js-signalcraft" ? "[DEFAULT]" : `jssc_${activeFirebaseConfig.projectId}`;
+export const app = getApps().some((a) => a.name === appName)
+  ? getApp(appName)
+  : initializeApp(activeFirebaseConfig, appName);
+
 export const db = getFirestore(app);
-export const auth = getAuth(app);
-export const ADMIN_TOKEN = "JSSC-ZAKIR-9941";
+export const fsOps = { collection, doc, setDoc, getDoc, getDocs, deleteDoc, serverTimestamp };
