@@ -1,46 +1,61 @@
-import { db, fsOps } from "./fb.js";
-const { collection, doc, setDoc, getDocs, deleteDoc, serverTimestamp } = fsOps;
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { app, db, fsOps } from "./fb.js";
 
-const ADMIN_PIN = "2026";
-const lockScreen = document.getElementById("lockScreen");
-const appShell = document.getElementById("appShell");
-const lockMsg = document.getElementById("lockMsg");
+const { collection, doc, setDoc, getDoc, getDocs, deleteDoc, serverTimestamp } = fsOps;
+const auth = getAuth(app);
 
-function checkSession() {
-  const unlocked = sessionStorage.getItem("jssc_admin_ok") === "1";
-  lockScreen.classList.toggle("hidden", unlocked);
-  appShell.classList.toggle("hidden", !unlocked);
-  if (unlocked) loadSites();
+const authGate = document.getElementById("authGate");
+const adminWorkspace = document.getElementById("adminWorkspace");
+const authError = document.getElementById("authError");
+const searchInput = document.getElementById("quickSearch");
+
+let cachedSites = [];
+
+function switchSection(secId) {
+  document.querySelectorAll(".rail-item").forEach((b) => b.classList.toggle("active", b.dataset.section === secId));
+  document.querySelectorAll(".view-sec").forEach((s) => s.classList.toggle("active", s.id === secId));
 }
 
-document.getElementById("unlockBtn").onclick = () => {
-  const pin = document.getElementById("pinInput").value.trim();
-  if (pin === ADMIN_PIN) {
-    sessionStorage.setItem("jssc_admin_ok", "1");
-    lockMsg.textContent = "";
-    checkSession();
+document.querySelectorAll(".rail-item").forEach((btn) => {
+  btn.onclick = () => switchSection(btn.dataset.section);
+});
+
+document.querySelectorAll("[data-jump]").forEach((btn) => {
+  btn.onclick = () => switchSection(btn.dataset.jump);
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    authGate.classList.add("hidden");
+    adminWorkspace.classList.remove("hidden");
+    authError.textContent = "";
+    await refreshDashboard();
   } else {
-    lockMsg.textContent = "ভুল PIN!";
+    authGate.classList.remove("hidden");
+    adminWorkspace.classList.add("hidden");
+  }
+});
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const pass = document.getElementById("loginPassword").value;
+  if (!email || !pass) {
+    authError.textContent = "Gmail ও Password লিখুন।";
+    return;
+  }
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (err) {
+    authError.textContent = err.message || "লগইন ব্যর্থ হয়েছে।";
   }
 };
 
-document.getElementById("lockBtn").onclick = () => {
-  sessionStorage.removeItem("jssc_admin_ok");
-  checkSession();
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
 };
 
-document.querySelectorAll(".nav-btn").forEach((btn) => {
-  btn.onclick = () => {
-    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-    document.getElementById("pageTitle").textContent = btn.textContent;
-  };
-});
-
 document.getElementById("genSnippetBtn").onclick = () => {
-  const sid = document.getElementById("siteIdInput").value.trim() || "my-site";
+  const sid = document.getElementById("siteIdInput").value.trim() || "js-signalcraft-main";
   document.getElementById("snippetOut").value =
     `<script type="module" src="jssc-connector.js" data-site-id="${sid}"></script>`;
 };
@@ -56,41 +71,84 @@ document.getElementById("saveSiteBtn").onclick = async () => {
     notice: document.getElementById("siteNoticeInput").value.trim(),
     updatedAt: serverTimestamp()
   }, { merge: true });
-  loadSites();
+  await refreshDashboard();
+  switchSection("secDashboard");
+  alert("প্রজেক্ট/সাইট সেভ হয়েছে");
 };
 
-async function loadSites() {
-  const box = document.getElementById("sitesList");
-  box.innerHTML = "";
-  const snap = await getDocs(collection(db, "jssc_sites"));
-  snap.forEach((d) => {
-    const data = d.data();
-    const row = document.createElement("div");
-    row.className = "item";
-    row.innerHTML = `
-      <div>
-        <strong>${data.name}</strong> <span class="badge">${d.id}</span> <span class="badge">${data.status}</span>
-        <div class="muted">${data.url || ""}</div>
-      </div>
-      <div class="row">
-        <button class="btn ghost edit-btn">Edit</button>
-        <button class="btn ghost del-btn">Delete</button>
-      </div>`;
-    row.querySelector(".edit-btn").onclick = () => {
-      document.getElementById("siteIdInput").value = d.id;
-      document.getElementById("siteNameInput").value = data.name || "";
-      document.getElementById("siteUrlInput").value = data.url || "";
-      document.getElementById("siteStatusInput").value = data.status || "active";
-      document.getElementById("siteFeaturedInput").checked = !!data.featured;
-      document.getElementById("siteNoticeInput").value = data.notice || "";
+function renderTable(list) {
+  const tbody = document.getElementById("recentSitesBody");
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5">কোনো প্রজেক্ট বা সাইট পাওয়া যায়নি।</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((s) => `
+    <tr>
+      <td>${escapeHtml(s.id)}</td>
+      <td><strong>${escapeHtml(s.name || s.id)}</strong></td>
+      <td>${escapeHtml(s.status || "active")}</td>
+      <td>${escapeHtml(s.notice || s.url || "-")}</td>
+      <td>
+        <button class="btn-dark" data-edit="${escapeHtml(s.id)}">Edit</button>
+        <button class="btn-dark" data-del="${escapeHtml(s.id)}">Del</button>
+      </td>
+    </tr>
+  `).join("");
+
+  tbody.querySelectorAll("[data-edit]").forEach((btn) => {
+    btn.onclick = () => {
+      const target = cachedSites.find((x) => x.id === btn.dataset.edit);
+      if (!target) return;
+      document.getElementById("siteIdInput").value = target.id;
+      document.getElementById("siteNameInput").value = target.name || "";
+      document.getElementById("siteUrlInput").value = target.url || "";
+      document.getElementById("siteStatusInput").value = target.status || "active";
+      document.getElementById("siteFeaturedInput").checked = !!target.featured;
+      document.getElementById("siteNoticeInput").value = target.notice || "";
+      switchSection("secSites");
     };
-    row.querySelector(".del-btn").onclick = async () => {
-      await deleteDoc(doc(db, "jssc_sites", d.id));
-      loadSites();
+  });
+
+  tbody.querySelectorAll("[data-del]").forEach((btn) => {
+    btn.onclick = async () => {
+      await deleteDoc(doc(db, "jssc_sites", btn.dataset.del));
+      await refreshDashboard();
     };
-    box.appendChild(row);
   });
 }
+
+async function refreshDashboard() {
+  const snap = await getDocs(collection(db, "jssc_sites"));
+  cachedSites = [];
+  snap.forEach((d) => cachedSites.push({ id: d.id, ...d.data() }));
+
+  document.getElementById("kpiTotalSites").textContent = String(cachedSites.length);
+  document.getElementById("kpiActiveSites").textContent = String(cachedSites.filter((x) => x.status === "active").length);
+  document.getElementById("kpiMaintSites").textContent = String(cachedSites.filter((x) => x.status === "maintenance").length);
+
+  const aiSnap = await getDoc(doc(db, "jssc_config", "ai_server"));
+  if (aiSnap.exists()) {
+    const ai = aiSnap.data();
+    document.getElementById("kpiAiState").textContent = ai.enabled ? "ON" : "OFF";
+    document.getElementById("kpiAiModel").textContent = ai.model || "gemini-2.5-flash";
+  }
+
+  renderTable(cachedSites);
+}
+
+searchInput?.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) return renderTable(cachedSites);
+  renderTable(cachedSites.filter((s) =>
+    `${s.id} ${s.name || ""} ${s.status || ""} ${s.notice || ""}`.toLowerCase().includes(q)
+  ));
+});
+
+document.getElementById("syncCheckBtn").onclick = async () => {
+  await refreshDashboard();
+  document.getElementById("syncStatusText").textContent = "সিঙ্ক সম্পন্ন হয়েছে—সর্বশেষ ডাটা লোড করা আছে।";
+};
 
 document.getElementById("saveAdsBtn").onclick = async () => {
   await setDoc(doc(db, "jssc_config", "ads"), {
@@ -99,7 +157,9 @@ document.getElementById("saveAdsBtn").onclick = async () => {
     customAdCode: document.getElementById("customAdCodeInput").value,
     updatedAt: serverTimestamp()
   }, { merge: true });
-  alert("Ad Settings সংরক্ষিত হয়েছে");
+  alert("Ad Config সেভ হয়েছে");
 };
 
-checkSession();
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
