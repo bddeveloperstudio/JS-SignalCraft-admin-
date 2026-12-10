@@ -2,20 +2,21 @@
 body { background: #070c18; color: #f1f5f9; font-family: system-ui, sans-serif; }
 .lock { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 18px; }
-.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1e293b; gap: 8px; flex-wrap: wrap; }
 .top small { color: #38bdf8; margin-left: 8px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .card { background: #0e1629; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 input, select, textarea { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #070c18; color: #fff; font-family: inherit; }
 button { background: #2563eb; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.ghost { background: #1e293b; width: auto; }
+.ghost { background: #1e293b; }
 .chk { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
 .chk input { width: auto; }
 .list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow: auto; }
 .row { background: #070c18; padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .row small { display: block; color: #94a3b8; }
 .acts { display: flex; gap: 6px; }
-.acts button { padding: 5px 8px; font-size: 0.75rem; }
+.acts button { padding: 6px 10px; font-size: 0.78rem; }
 .del { background: #991b1b; }
-#err { color: #f87171; }
+#authErr, #pinErr { color: #f87171; }
+#pinMsg { color: #34d399; }
 @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
