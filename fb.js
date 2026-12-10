@@ -25,7 +25,10 @@ function resolveSavedConfig() {
 }
 
 export const activeFirebaseConfig = resolveSavedConfig();
-const appName = activeFirebaseConfig.projectId === "js-signalcraft" ? "[DEFAULT]" : `jssc_${activeFirebaseConfig.projectId}`;
+const appName = activeFirebaseConfig.projectId === "js-signalcraft"
+  ? "[DEFAULT]"
+  : `jssc_${activeFirebaseConfig.projectId}`;
+
 export const app = getApps().some((a) => a.name === appName)
   ? getApp(appName)
   : initializeApp(activeFirebaseConfig, appName);
