@@ -3,82 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin | JS SignalCraft</title>
+  <title>JS SignalCraft | Admin Command</title>
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <div id="authBox" class="lock">
-    <form id="authForm" class="card">
-      <h2>JS SignalCraft Admin</h2>
-      <p>Sign in with your Firebase Email &amp; Password</p>
+  <div id="authBox" class="center-screen">
+    <form id="authForm" class="card login-card">
+      <div class="brand-row"><span class="logo-box">JS</span><div><h2>JS SignalCraft</h2><small>Admin Sign In</small></div></div>
       <input type="email" id="email" placeholder="Firebase Email" required />
       <input type="password" id="pass" placeholder="Firebase Password" required />
-      <button type="submit">Sign In</button>
-      <small id="authErr"></small>
+      <button type="submit" class="btn-blue">Sign In</button>
+      <small id="authErr" class="err"></small>
     </form>
   </div>
 
-  <div id="pinBox" class="lock" style="display:none;">
-    <form id="pinUnlockForm" class="card">
+  <div id="pinBox" class="center-screen" style="display:none;">
+    <form id="pinUnlockForm" class="card login-card">
       <h2>PIN Lock</h2>
-      <p id="signedEmail"></p>
+      <p id="signedEmail" class="muted"></p>
       <input type="password" id="unlockPin" placeholder="Enter Admin PIN" required />
-      <button type="submit">Unlock Panel</button>
-      <button type="button" id="pinSignOut" class="ghost">Sign Out</button>
-      <small id="pinErr"></small>
+      <button type="submit" class="btn-blue">Unlock</button>
+      <button type="button" id="pinSignOut" class="btn-dark">Sign Out</button>
+      <small id="pinErr" class="err"></small>
     </form>
   </div>
 
-  <div id="panel" class="wrap" style="display:none;">
-    <header class="top">
-      <div><b>JS SignalCraft</b> <small id="st">Connected</small></div>
-      <div class="acts">
-        <button id="lockBtn" class="ghost">Lock PIN</button>
-        <button id="outBtn" class="del">Sign Out</button>
+  <div id="appShell" class="shell" style="display:none;">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="logo-box">JS</span>
+        <div><b>JS SignalCraft</b><small>Signal &amp; Software</small></div>
       </div>
-    </header>
+      <nav id="navMenu" class="nav-list">
+        <button data-tab="overview" class="active">Overview</button>
+        <button data-tab="projects">Projects</button>
+        <button data-tab="signals">Signals &amp; Services</button>
+        <button data-tab="pages">Page Builder</button>
+        <button data-tab="settings">Settings &amp; PIN</button>
+      </nav>
+    </aside>
 
-    <div class="grid2">
-      <form id="projForm" class="card">
-        <h3>Add / Edit Project</h3>
-        <input type="hidden" id="pId" />
-        <input id="pTitle" placeholder="Project Name" required />
-        <select id="pCat"><option>Web App</option><option>Utility Tool</option><option>Signal / IoT</option></select>
-        <textarea id="pDesc" rows="2" placeholder="Short description" required></textarea>
-        <input id="pLive" placeholder="Live URL (https://...)" />
-        <input id="pRepo" placeholder="Code URL (Optional)" />
-        <button type="submit">Save Project</button>
-      </form>
+    <div class="main-col">
+      <header class="topbar">
+        <div><h1 id="tabTitle">Dashboard Overview</h1><span class="badge-live">● Live Firebase</span></div>
+        <div class="row-gap">
+          <button id="lockBtn" class="btn-dark">Lock PIN</button>
+          <button id="outBtn" class="btn-red">Sign Out</button>
+        </div>
+      </header>
 
-      <div class="card">
-        <h3>Published Projects</h3>
-        <div id="projList" class="list"></div>
-      </div>
+      <!-- Overview -->
+      <section id="tab-overview" class="tab-pane active">
+        <div class="kpis">
+          <div class="kpi"><span>PROJECTS</span><b id="kProj">0</b><small class="ok">Synced</small></div>
+          <div class="kpi"><span>SIGNALS</span><b id="kSig">0</b><small class="info">Live Nodes</small></div>
+          <div class="kpi"><span>CUSTOM PAGES</span><b id="kPages">0</b><small class="ok">Published</small></div>
+          <div class="kpi"><span>UPTIME</span><b id="kUp">99.9%</b><small class="ok">Optimal</small></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h3>Recent Signals</h3>
+            <div id="ovSigList" class="list"></div>
+          </div>
+          <div class="card">
+            <h3>Recent Projects</h3>
+            <div id="ovProjList" class="list"></div>
+          </div>
+        </div>
+      </section>
 
-      <form id="srvForm" class="card">
-        <h3>Add Service</h3>
-        <input id="sIcon" placeholder="Icon (e.g. ⚡)" value="⚡" required />
-        <input id="sTitle" placeholder="Service Title" required />
-        <textarea id="sDesc" rows="2" placeholder="Service details" required></textarea>
-        <button type="submit">Save Service</button>
-      </form>
+      <!-- Projects -->
+      <section id="tab-projects" class="tab-pane">
+        <div class="grid2">
+          <form id="projForm" class="card">
+            <h3>Add / Edit Project</h3>
+            <input type="hidden" id="pId" />
+            <input id="pTitle" placeholder="Project Name" required />
+            <select id="pCat"><option>Web App</option><option>Utility Tool</option><option>Signal / IoT</option></select>
+            <textarea id="pDesc" rows="2" placeholder="Short description" required></textarea>
+            <input id="pLive" placeholder="Live URL (https://...)" />
+            <input id="pRepo" placeholder="Code URL (Optional)" />
+            <button type="submit" class="btn-blue">Save Project</button>
+          </form>
+          <div class="card">
+            <h3>Published Projects</h3>
+            <div id="projList" class="list"></div>
+          </div>
+        </div>
+      </section>
 
-      <form id="noticeForm" class="card">
-        <h3>Notice &amp; Stats</h3>
-        <input id="nText" placeholder="Site notice text" />
-        <label class="chk"><input type="checkbox" id="nAct" /> Show Notice</label>
-        <input id="stP" placeholder="Projects (e.g. 150+)" />
-        <input id="stC" placeholder="Clients (e.g. 50+)" />
-        <button type="submit">Update Site</button>
-      </form>
+      <!-- Signals & Services -->
+      <section id="tab-signals" class="tab-pane">
+        <div class="grid2">
+          <form id="sigForm" class="card">
+            <h3>Add Signal Node</h3>
+            <input id="sgCode" placeholder="Code (e.g. SG-10290)" required />
+            <input id="sgType" placeholder="Type (e.g. RF Signal)" required />
+            <select id="sgStatus"><option>Active</option><option>Degraded</option><option>Lost</option></select>
+            <input id="sgStr" type="number" min="0" max="100" value="90" required />
+            <button type="submit" class="btn-blue">Push Signal</button>
+          </form>
+          <form id="srvForm" class="card">
+            <h3>Add Service</h3>
+            <input id="sIcon" value="⚡" required />
+            <input id="sTitle" placeholder="Service Title" required />
+            <textarea id="sDesc" rows="2" placeholder="Service details" required></textarea>
+            <button type="submit" class="btn-blue">Save Service</button>
+          </form>
+        </div>
+      </section>
 
-      <form id="pinChangeForm" class="card">
-        <h3>Change Admin PIN</h3>
-        <input type="password" id="newPin" minlength="4" maxlength="12" placeholder="New PIN (4-12 chars)" required />
-        <input type="password" id="confirmPin" minlength="4" maxlength="12" placeholder="Confirm New PIN" required />
-        <button type="submit">Save New PIN</button>
-        <small id="pinMsg"></small>
-      </form>
+      <!-- Custom Page Builder -->
+      <section id="tab-pages" class="tab-pane">
+        <div class="grid2">
+          <form id="pageForm" class="card">
+            <h3>Create / Edit Page (Code)</h3>
+            <input id="pgSlug" placeholder="Slug (e.g. about, pricing, tools)" required />
+            <input id="pgTitle" placeholder="Page Title" required />
+            <textarea id="pgHtml" rows="5" placeholder="HTML code (e.g. <h2>About JS SignalCraft</h2><p>...</p>)" required></textarea>
+            <textarea id="pgCss" rows="3" placeholder="Optional CSS (e.g. h2 { color: #38bdf8; })"></textarea>
+            <button type="submit" class="btn-blue">Publish Page</button>
+            <small id="pgMsg" class="ok"></small>
+          </form>
+          <div class="card">
+            <h3>Created Pages</h3>
+            <div id="pageList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings & PIN -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="grid2">
+          <form id="noticeForm" class="card">
+            <h3>Notice &amp; Stats</h3>
+            <input id="nText" placeholder="Top notice text" />
+            <label class="chk"><input type="checkbox" id="nAct" /> Show Notice Bar</label>
+            <input id="stP" placeholder="Projects (e.g. 150+)" />
+            <input id="stC" placeholder="Clients (e.g. 50+)" />
+            <button type="submit" class="btn-blue">Update Site</button>
+          </form>
+          <form id="pinChangeForm" class="card">
+            <h3>Change Admin PIN</h3>
+            <input type="password" id="newPin" minlength="4" maxlength="12" placeholder="New PIN (4-12 chars)" required />
+            <input type="password" id="confirmPin" minlength="4" maxlength="12" placeholder="Confirm PIN" required />
+            <button type="submit" class="btn-blue">Save New PIN</button>
+            <small id="pinMsg" class="ok"></small>
+          </form>
+        </div>
+      </section>
     </div>
   </div>
   <script type="module" src="admin.js"></script>
