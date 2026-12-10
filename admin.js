@@ -1,21 +1,63 @@
-import { db, auth, ADMIN_PIN, ADMIN_TOKEN } from "./fb.js";
-import { signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { db, auth, ADMIN_TOKEN } from "./fb.js";
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { collection, addDoc, updateDoc, deleteDoc, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-let cache = [], ready = false;
+let cache = [], ready = false, currentPin = "2026", pinUnlocked = false;
 const esc = (s) => { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; };
 
-loginForm.onsubmit = async (e) => {
+function showView() {
+  const user = auth.currentUser;
+  authBox.style.display = user ? "none" : "grid";
+  pinBox.style.display = user && !pinUnlocked ? "grid" : "none";
+  panel.style.display = user && pinUnlocked ? "block" : "none";
+  if (user) signedEmail.textContent = `Signed in: ${user.email}`;
+}
+
+authForm.onsubmit = async (e) => {
   e.preventDefault();
-  if (pin.value.trim() !== ADMIN_PIN) return (err.textContent = "Wrong PIN");
-  try { await signInAnonymously(auth); lockBox.style.display = "none"; panel.style.display = "block"; err.textContent = ""; }
-  catch { err.textContent = "Enable Anonymous Auth in Firebase"; }
+  authErr.textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, email.value.trim(), pass.value);
+    pinUnlocked = true;
+    showView();
+  } catch {
+    authErr.textContent = "Invalid Gmail or password.";
+  }
 };
 
-lockBtn.onclick = async () => { await signOut(auth); panel.style.display = "none"; lockBox.style.display = "grid"; };
+pinUnlockForm.onsubmit = (e) => {
+  e.preventDefault();
+  if (unlockPin.value.trim() !== currentPin) return (pinErr.textContent = "Wrong PIN.");
+  pinErr.textContent = "";
+  unlockPin.value = "";
+  pinUnlocked = true;
+  showView();
+};
+
+lockBtn.onclick = () => { pinUnlocked = false; showView(); };
+outBtn.onclick = async () => { pinUnlocked = false; await signOut(auth); showView(); };
+pinSignOut.onclick = async () => { pinUnlocked = false; await signOut(auth); showView(); };
+
+pinChangeForm.onsubmit = async (e) => {
+  e.preventDefault();
+  pinMsg.textContent = "";
+  const a = newPin.value.trim(), b = confirmPin.value.trim();
+  if (a !== b) return (pinMsg.textContent = "PINs do not match.");
+  await setDoc(doc(db, "settings", "adminPin"), { pin: a, updatedAt: Date.now(), adminToken: ADMIN_TOKEN }, { merge: true });
+  currentPin = a;
+  pinChangeForm.reset();
+  pinMsg.textContent = "New PIN saved!";
+};
 
 onAuthStateChanged(auth, (u) => {
-  if (!u || ready) return; ready = true;
+  showView();
+  if (!u || ready) return;
+  ready = true;
+
+  onSnapshot(doc(db, "settings", "adminPin"), (s) => {
+    if (s.exists() && s.data().pin) currentPin = String(s.data().pin);
+  });
+
   onSnapshot(query(collection(db, "companyProjects"), orderBy("createdAt", "desc")), (s) => {
     cache = s.docs.map((x) => ({ id: x.id, ...x.data() }));
     projList.innerHTML = cache.map((p) => `<div class="row"><div><b>${esc(p.title)}</b><small>${esc(p.category)}</small></div><div class="acts"><button data-e="${p.id}">Edit</button><button class="del" data-d="${p.id}">Del</button></div></div>`).join("") || "<small>No projects yet</small>";
