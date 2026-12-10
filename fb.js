@@ -15,5 +15,4 @@ const cfg = {
 export const app = initializeApp(cfg);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
-export const ADMIN_PIN = "2026";
 export const ADMIN_TOKEN = "JSSC-ZAKIR-9941";
