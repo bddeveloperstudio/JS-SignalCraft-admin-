@@ -15,7 +15,7 @@ document.getElementById("savePatchBtn").onclick = async () => {
     js: document.getElementById("patchJsInput").value,
     updatedAt: serverTimestamp()
   }, { merge: true });
-  alert(`${target} এর জন্য Patch পুশ হয়েছে`);
+  alert(`${target} এ Patch পুশ হয়েছে`);
 };
 
 document.getElementById("saveAiBtn").onclick = async () => {
@@ -24,11 +24,11 @@ document.getElementById("saveAiBtn").onclick = async () => {
     serverUrl: document.getElementById("aiServerUrlInput").value.trim(),
     bridgeToken: document.getElementById("aiBridgeTokenInput").value.trim(),
     model: document.getElementById("aiModelInput").value.trim() || "gemini-2.5-flash",
-    dailyLimit: Number(document.getElementById("aiDailyLimitInput").value || 20),
+    dailyLimit: Number(document.getElementById("aiDailyLimitInput").value || 25),
     defaultPreset: document.getElementById("aiDefaultPresetInput").value.trim(),
     updatedAt: serverTimestamp()
   }, { merge: true });
-  alert("AI & Server Bridge Config সংরক্ষিত হয়েছে");
+  alert("AI & Server Bridge Config সেভ হয়েছে");
 };
 
 document.getElementById("saveFbLocalBtn").onclick = async () => {
@@ -39,14 +39,14 @@ document.getElementById("saveFbLocalBtn").onclick = async () => {
       config: parsed,
       updatedAt: serverTimestamp()
     }, { merge: true });
-    alert("Central Firebase Config সংরক্ষিত হয়েছে");
+    alert("Central Firebase Config সেভ হয়েছে");
   } catch {
-    alert("সঠিক JSON ফরম্যাটে Firebase Config দিন");
+    alert("সঠিক JSON ফরম্যাট দিন");
   }
 };
 
 document.getElementById("resetFbBtn").onclick = () => {
   localStorage.removeItem("jssc_firebase_override");
   fbInput.value = JSON.stringify(defaultFirebaseConfig, null, 2);
-  alert("ডিফল্ট js-signalcraft কনফিগারেশনে ফিরে গেছে");
+  alert("ডিফল্ট js-signalcraft কনফিগারেশনে রিসেট হয়েছে");
 };
