@@ -1,193 +1,120 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JS SignalCraft — Admin Command Center</title>
-  <link rel="stylesheet" href="admin.css" />
+  <title>JS SignalCraft Admin Panel</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="layout.css" />
+  <style>
+    .admin-grid { display: grid; grid-template-columns: 240px 1fr; gap: 22px; margin-top: 24px; }
+    .side-menu { display: flex; flex-direction: column; gap: 8px; }
+    .side-tab { width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+    .side-tab.active { border-color: var(--cyan); color: var(--cyan); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    input, textarea, select { width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); }
+    .site-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); margin-top: 12px; }
+    .flags { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+    .status-note { margin-top: 10px; font-size: 13px; color: var(--cyan); }
+    @media (max-width: 860px) { .admin-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
-<body class="cyber-admin">
-  <div id="authGate" class="auth-gate">
-    <div class="dash-card auth-card">
-      <div class="brand-row">
-        <span class="brand-mark">JS</span>
-        <div>
-          <h2>JS SignalCraft</h2>
-          <small>Firebase Gmail &amp; Password লগইন</small>
-        </div>
-      </div>
-      <input type="email" id="loginEmail" placeholder="Firebase User Gmail" />
-      <input type="password" id="loginPassword" placeholder="Password" />
-      <button id="loginBtn" class="btn-cyan">ড্যাশবোর্ডে প্রবেশ করুন</button>
-      <small id="authError" class="err-text"></small>
-    </div>
-  </div>
-
-  <div id="adminWorkspace" class="workspace hidden">
-    <aside class="side-rail">
-      <div class="brand-row">
-        <span class="brand-mark">JS</span>
-        <div>
-          <strong>SignalCraft</strong>
-          <small>কন্ট্রোল প্যানেল</small>
-        </div>
-      </div>
-      <nav class="rail-menu">
-        <button class="rail-item active" data-section="secDashboard">ড্যাশবোর্ড</button>
-        <button class="rail-item" data-section="secSites">প্রজেক্ট ও সাইট</button>
-        <button class="rail-item" data-section="secAiPlan">AI ও সার্ভার প্ল্যান</button>
-        <button class="rail-item" data-section="secPatchAds">প্যাচ ও অ্যাডস</button>
-        <button class="rail-item" data-section="secFirebase">Firebase কনফিগ</button>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand"><span class="logo-box">JS</span><span><strong>JS SignalCraft</strong><small>Admin Control</small></span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
       </nav>
-    </aside>
-
-    <div class="content-area">
-      <header class="top-bar">
-        <input type="search" id="quickSearch" class="search-box" placeholder="প্রজেক্ট, সাইট আইডি বা স্ট্যাটাস খুঁজুন..." />
-        <div class="top-actions">
-          <button id="syncCheckBtn" class="btn-dark">সিঙ্ক চেক</button>
-          <button id="logoutBtn" class="btn-cyan">লগআউট</button>
-        </div>
-      </header>
-
-      <section id="secDashboard" class="view-sec active">
-        <div class="sec-banner">
-          <h1>ড্যাশবোর্ড</h1>
-          <p id="syncStatusText">স্বাগতম! আপনার সাইট, ফিউচার AI প্ল্যান ও লাইভ সিঙ্ক অবস্থা পর্যবেক্ষণ করুন।</p>
-        </div>
-
-        <div class="kpi-row">
-          <div class="dash-card kpi">
-            <span>মোট সংযুক্ত সাইট</span>
-            <strong id="kpiTotalSites">0</strong>
-            <small class="up">লাইভ ডাটাবেস সিঙ্ক</small>
-          </div>
-          <div class="dash-card kpi">
-            <span>সক্রিয় (Active)</span>
-            <strong id="kpiActiveSites">0</strong>
-            <small class="ok">চলমান প্রজেক্ট</small>
-          </div>
-          <div class="dash-card kpi">
-            <span>মেইনটেন্যান্স</span>
-            <strong id="kpiMaintSites">0</strong>
-            <small class="warn">আপডেট / বিরতি</small>
-          </div>
-          <div class="dash-card kpi">
-            <span>AI সার্ভার স্ট্যাটাস</span>
-            <strong id="kpiAiState">OFF</strong>
-            <small id="kpiAiModel">gemini-2.5-flash</small>
-          </div>
-        </div>
-
-        <div class="split-row">
-          <div class="dash-card">
-            <h3>ফিউচার রোডম্যাপ ও সিস্টেম অগ্রগতি</h3>
-            <div class="bar-item"><span>Central Firebase Config</span><b>১০০%</b><div class="bar"><i style="width:100%"></i></div></div>
-            <div class="bar-item"><span>Remote Patch &amp; Ads Bridge</span><b>১০০%</b><div class="bar"><i style="width:100%"></i></div></div>
-            <div class="bar-item"><span>AI Design-to-Site Studio</span><b>৭৫%</b><div class="bar"><i style="width:75%"></i></div></div>
-            <div class="bar-item"><span>Future Paid Server &amp; AdSense</span><b>৫০%</b><div class="bar"><i style="width:50%"></i></div></div>
-          </div>
-
-          <div class="dash-card">
-            <h3>সিস্টেম স্ট্যাটাস</h3>
-            <div class="status-pills">
-              <div class="pill-box"><span>Firestore Hub</span><strong class="ok">সক্রিয়</strong></div>
-              <div class="pill-box"><span>Connector Engine</span><strong class="warn">রেডি</strong></div>
-            </div>
-            <p class="muted-note">নতুন সাইটে বারবার Firebase কোড না লিখে Connector স্ক্রিপ্ট ও `site-id` বসালেই কাজ করবে।</p>
-          </div>
-        </div>
-
-        <div class="dash-card">
-          <div class="card-head">
-            <h3>সাম্প্রতিক প্রজেক্ট ও সাইট তালিকা</h3>
-            <button class="btn-dark" data-jump="secSites">+ নতুন যুক্ত করুন</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Site ID</th><th>নাম</th><th>স্ট্যাটাস</th><th>নোটিস / লিংক</th><th>অ্যাকশন</th></tr>
-              </thead>
-              <tbody id="recentSitesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section id="secSites" class="view-sec">
-        <div class="dash-card">
-          <h3>প্রজেক্ট / ওয়েবসাইট যুক্ত বা এডিট করুন</h3>
-          <div class="form-grid">
-            <input id="siteIdInput" placeholder="Site ID (যেমন: signal-lab)" />
-            <input id="siteNameInput" placeholder="প্রজেক্ট বা সাইটের নাম" />
-            <input id="siteUrlInput" placeholder="Live URL (https://...)" />
-            <select id="siteStatusInput">
-              <option value="active">active</option>
-              <option value="maintenance">maintenance</option>
-              <option value="disabled">disabled</option>
-            </select>
-          </div>
-          <input id="siteNoticeInput" placeholder="বিবরণ বা নোটিস" />
-          <label class="chk"><input type="checkbox" id="siteFeaturedInput" /> Cross-Promo মেনুতে দেখান</label>
-          <div class="btn-row">
-            <button id="saveSiteBtn" class="btn-cyan">Save Project / Site</button>
-            <button id="genSnippetBtn" class="btn-dark">Connector Snippet</button>
-          </div>
-          <textarea id="snippetOut" rows="2" readonly placeholder="Connector script এখানে আসবে..."></textarea>
-        </div>
-      </section>
-
-      <section id="secAiPlan" class="view-sec">
-        <div class="dash-card">
-          <h3>AI Website Builder &amp; Future Server Bridge</h3>
-          <p class="muted-note">ভবিষ্যতে সার্ভার বানিয়ে API যুক্ত করলে এখান থেকে Endpoint, Bridge Token ও Limit সেভ করতে পারবেন।</p>
-          <label class="chk"><input type="checkbox" id="aiEnabledInput" /> AI Studio চালু রাখুন</label>
-          <div class="form-grid">
-            <input id="aiServerUrlInput" placeholder="Future Server Endpoint URL" />
-            <input id="aiBridgeTokenInput" placeholder="Server Bridge Token / ID" />
-            <input id="aiModelInput" placeholder="Model (যেমন: gemini-2.5-flash)" />
-            <input id="aiDailyLimitInput" type="number" placeholder="Daily Limit (যেমন: 25)" />
-          </div>
-          <textarea id="aiDefaultPresetInput" rows="3" placeholder="Design / Idea Default Instruction"></textarea>
-          <button id="saveAiBtn" class="btn-cyan">Save AI &amp; Server Config</button>
-        </div>
-      </section>
-
-      <section id="secPatchAds" class="view-sec">
-        <div class="split-row">
-          <div class="dash-card">
-            <h3>Remote Patch &amp; Banner</h3>
-            <input id="patchSiteId" placeholder="Target Site ID (যেমন: js-signalcraft-main বা global)" />
-            <input id="globalBannerInput" placeholder="Top Banner Text" />
-            <textarea id="patchCssInput" rows="2" placeholder="Remote CSS"></textarea>
-            <textarea id="patchHtmlInput" rows="2" placeholder="Remote HTML"></textarea>
-            <textarea id="patchJsInput" rows="2" placeholder="Remote JS"></textarea>
-            <button id="savePatchBtn" class="btn-cyan">Push Patch</button>
-          </div>
-          <div class="dash-card">
-            <h3>Ads &amp; Monetization</h3>
-            <label class="chk"><input type="checkbox" id="globalAdsEnabled" /> Global Ads চালু</label>
-            <input id="adsenseClientInput" placeholder="AdSense Client ID (ca-pub-...)" />
-            <textarea id="customAdCodeInput" rows="4" placeholder="Custom Ad HTML/Script"></textarea>
-            <button id="saveAdsBtn" class="btn-cyan">Save Ad Config</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="secFirebase" class="view-sec">
-        <div class="dash-card">
-          <h3>Central Firebase Config &amp; Override</h3>
-          <textarea id="fbConfigJsonInput" rows="8"></textarea>
-          <div class="btn-row">
-            <button id="saveFbLocalBtn" class="btn-cyan">Save Config</button>
-            <button id="resetFbBtn" class="btn-dark">Reset Default</button>
-          </div>
-        </div>
-      </section>
     </div>
-  </div>
+  </header>
 
-  <script type="module" src="admin-core.js"></script>
-  <script type="module" src="admin-ai-server.js"></script>
+  <main class="wrap section">
+    <div id="loginView" class="card" style="max-width:440px; margin:20px auto;">
+      <h2>Admin Sign In</h2>
+      <p class="muted small" style="margin:6px 0 14px;">Authorized Admin: jszakir21@gmail.com</p>
+      <div class="field"><label>Email</label><input type="email" id="loginEmail" value="jszakir21@gmail.com" /></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" /></div>
+      <button class="btn btn-primary" id="loginBtn" style="width:100%;">Unlock Admin Panel</button>
+      <p id="loginStatus" class="status-note" style="color:var(--amber);"></p>
+    </div>
+
+    <div id="adminView" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h1>JS SignalCraft Admin Panel</h1>
+          <p class="muted small">Manage websites, visitor counts, selective Firebase/Ad toggles, and home page design</p>
+        </div>
+        <button class="btn btn-outline" id="logoutBtn">Lock Panel</button>
+      </div>
+
+      <div class="admin-grid">
+        <aside class="side-menu">
+          <button class="side-tab active" data-pane="paneSites">Websites & Visitors</button>
+          <button class="side-tab" data-pane="paneDesign">Home Design</button>
+          <button class="side-tab" data-pane="paneAds">Ads & Firebase</button>
+        </aside>
+
+        <div>
+          <section id="paneSites" class="card admin-pane">
+            <h3>Add Website (Name + Live Link)</h3>
+            <div class="field"><label>Website Name</label><input type="text" id="siteNameInput" placeholder="e.g. SlimVox Studio" /></div>
+            <div class="field"><label>Live URL</label><input type="url" id="siteUrlInput" placeholder="https://..." /></div>
+            <div class="field"><label>Status</label><select id="siteStatusInput"><option value="active">active</option><option value="maintenance">maintenance</option></select></div>
+            <div class="field"><label>Short Description</label><input type="text" id="siteDescInput" placeholder="Short description" /></div>
+            <button class="btn btn-primary" id="addSiteBtn">+ Add Website</button>
+
+            <h3 style="margin-top:24px;">Connected Websites (Per-Site Firebase & Ad Toggle)</h3>
+            <div id="adminSitesContainer"></div>
+            <div id="siteFeedback" class="status-note"></div>
+          </section>
+
+          <section id="paneDesign" class="card admin-pane" style="display:none;">
+            <h3>Home Page Design & Sections</h3>
+            <div class="field"><label>Primary Accent Color</label><input type="color" id="accentPrimaryInput" value="#22d3ee" style="height:42px; padding:3px;" /></div>
+            <div class="field"><label>Secondary Accent Color</label><input type="color" id="accentSecondaryInput" value="#a78bfa" style="height:42px; padding:3px;" /></div>
+            <div class="field"><label>Hero Headline</label><input type="text" id="heroHeadlineInput" /></div>
+            <div class="field"><label>Hero Subtext</label><textarea id="heroSubtextInput" rows="3"></textarea></div>
+            <div class="field"><label>Contact Email</label><input type="email" id="contactEmailInput" /></div>
+            <div class="flags" style="margin-bottom:14px;">
+              <label><input type="checkbox" id="showStatsInput" style="width:auto;" /> Show Stats</label>
+              <label><input type="checkbox" id="showFeaturedInput" style="width:auto;" /> Show Connected Projects</label>
+              <label><input type="checkbox" id="showServicesInput" style="width:auto;" /> Show Services</label>
+            </div>
+            <button class="btn btn-primary" id="saveDesignBtn">Save Home Design</button>
+            <div id="designFeedback" class="status-note"></div>
+          </section>
+
+          <section id="paneAds" class="card admin-pane" style="display:none;">
+            <h3>Global Ads & Selective Firebase Control</h3>
+            <p class="muted small" style="margin-bottom:12px;">
+              Firebase project: <strong>js-signalcraft</strong>. Toggle <strong>Firebase</strong> and <strong>Ad</strong> per website in the Websites tab so only chosen sites use them.
+            </p>
+            <div class="field"><label><input type="checkbox" id="adsEnabledInput" style="width:auto;" /> Enable Global Ad Slot</label></div>
+            <div class="field">
+              <label>Ad Provider</label>
+              <select id="adsProviderInput">
+                <option value="custom">Custom HTML / Banner</option>
+                <option value="adsense">Google AdSense</option>
+              </select>
+            </div>
+            <div class="field"><label>AdSense Client ID</label><input type="text" id="adsenseClientInput" placeholder="ca-pub-..." /></div>
+            <div class="field"><label>AdSense Slot ID</label><input type="text" id="adsenseSlotInput" placeholder="1234567890" /></div>
+            <div class="field"><label>Custom Ad HTML</label><textarea id="customAdHtmlInput" rows="4" placeholder="Paste custom banner HTML"></textarea></div>
+            <button class="btn btn-primary" id="saveAdsBtn">Save Ad Settings</button>
+            <div id="adsFeedback" class="status-note"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>
