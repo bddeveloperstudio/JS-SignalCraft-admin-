@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS SignalCraft | Control Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="loginBox" class="login-container">
+        <div class="panel-card">
+            <h2>JS SignalCraft Control</h2>
+            <p class="muted">Authorized email login only</p>
+            <input type="email" id="loginEmail" placeholder="Email Address" value="jszakir21@gmail.com">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button id="loginBtn" class="btn-primary">Sign In</button>
+            <p id="loginError" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardBox" class="dashboard-container" style="display:none;">
+        <header class="dash-header">
+            <h2>SignalCraft Manager</h2>
+            <button id="logoutBtn" class="btn-danger">Logout</button>
+        </header>
+
+        <!-- Site Settings -->
+        <section class="panel-card">
+            <h3>1. Site Appearance & Branding</h3>
+            <label>Site Name</label>
+            <input type="text" id="setSiteName" placeholder="JS SignalCraft">
+
+            <label>Hero Badge</label>
+            <input type="text" id="setHeroBadge" placeholder="JS SIGNALCRAFT SUITE">
+
+            <label>Hero Title</label>
+            <input type="text" id="setHeroTitle" placeholder="JS SignalCraft Platform">
+
+            <label>Hero Subtitle</label>
+            <textarea id="setHeroSubtitle" rows="2" placeholder="Owned core tools, featured pages..."></textarea>
+
+            <label>Logo Image URL</label>
+            <input type="url" id="setLogoUrl" placeholder="https://...">
+
+            <label>Background Image URL</label>
+            <input type="url" id="setBgUrl" placeholder="https://...">
+
+            <label>Public Contact Email</label>
+            <input type="email" id="setContactEmail" placeholder="mdzakir2007zakir@gmail.com">
+
+            <label>Google AdSense Code / Snippet</label>
+            <textarea id="setAdsenseCode" rows="3" placeholder="Paste your AdSense script here"></textarea>
+
+            <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+            <p id="settingsStatus" class="status-text"></p>
+        </section>
+
+        <!-- Add New Item -->
+        <section class="panel-card">
+            <h3>2. Add Tool / Page / Connected Site</h3>
+            <label>Category</label>
+            <select id="itemCategory">
+                <option value="tools">Owned Core Tools</option>
+                <option value="pages">Featured Pages</option>
+                <option value="sites">Connected Websites</option>
+            </select>
+
+            <label>Tag (e.g. Audio Studio, Live Project)</label>
+            <input type="text" id="itemTag" placeholder="Audio Studio">
+
+            <label>Title</label>
+            <input type="text" id="itemTitle" placeholder="SlimVox Studio">
+
+            <label>Description</label>
+            <textarea id="itemDesc" rows="2" placeholder="Short description..."></textarea>
+
+            <label>Link URL</label>
+            <input type="text" id="itemLink" placeholder="https://... or voice.html">
+
+            <button id="addItemBtn" class="btn-primary">Add Item</button>
+            <p id="itemStatus" class="status-text"></p>
+        </section>
+
+        <!-- Manage Existing Items -->
+        <section class="panel-card">
+            <h3>3. Manage Live Items</h3>
+            <div class="manage-tabs">
+                <button class="tab-btn active" data-cat="tools">Tools</button>
+                <button class="tab-btn" data-cat="pages">Pages</button>
+                <button class="tab-btn" data-cat="sites">Sites</button>
+            </div>
+            <div id="itemsList" class="items-list"></div>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
