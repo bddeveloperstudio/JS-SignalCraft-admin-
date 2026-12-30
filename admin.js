@@ -1,5 +1,5 @@
 // SignalCraft Admin Panel - admin.js - PRODUCTION - Sob Control Ekhane!
-// Malik: jsakir21@gmail.com - 1 Dorja!
+// Malik: jszakir21@gmail.com - 1 Dorja!
 
 const TOOLS_LIST = [
   "SSL Checker","Password Checker","Fake Link Checker","Security Header Checker","Port Scanner",
@@ -23,7 +23,7 @@ document.getElementById("loginBtn").onclick = async ()=>{
   let key = document.getElementById("adminKey").value.trim();
   let err = document.getElementById("loginError");
   if(!email || !key){ err.innerText = "Email + Key 2 tai den Ostad!"; return; }
-  if(email !== OWNER_EMAIL){ err.innerText = "Apni Malik na! Shudhu jsakir21@gmail.com dhukte parbe!"; return; }
+  if(email !== OWNER_EMAIL){ err.innerText = "Apni Malik na! Shudhu jszakir21@gmail.com dhukte parbe!"; return; }
   if(key !== ADMIN_KEY){ err.innerText = "Chabi Vul! Admin Key miltese na!"; return; }
   // Company Server er Dorja diyeo check!
   try{
