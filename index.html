@@ -4,39 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SignalCraft Admin Panel - Owner Only</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-
-<!-- LOGIN - 1 DORJA! -->
 <div id="loginBox">
   <div class="login-card">
     <div class="login-logo">S <span>SIGNALCRAFT</span></div>
-    <p class="login-sub">ADMIN PANEL - OWNER ONLY</p>
+    <p class="login-sub">ADMIN PANEL - OWNER ONLY - 4 DORJA!</p>
     <h2>👑 Welcome Back, Ostad!</h2>
-    <p class="login-note">Only jszakir21@gmail.com can enter. 1 Door, 0 Window.</p>
-    <input id="adminEmail" type="email" placeholder="Owner Email - jszakir21@gmail.com">
-    <input id="adminKey" type="password" placeholder="Admin Key">
-    <button id="loginBtn">Unlock Door 🔓</button>
+    <p class="login-note">Only jszakir21@gmail.com can enter. 4 Doors - Email + Key + PIN + Master Code.</p>
+    <input id="adminEmail" type="email" placeholder="Dorja 1 - Gmail - jszakir21@gmail.com">
+    <input id="adminKey" type="password" placeholder="Dorja 2 - Admin Key">
+    <input id="adminPin" type="password" placeholder="Dorja 3 - Secret PIN - 7777">
+    <input id="adminMaster" type="password" placeholder="Dorja 4 - Master Code - OSTAD-7777-SIGNAL">
+    <button id="loginBtn">Unlock 4 Doors 🔓</button>
     <p id="loginError"></p>
-    <p class="login-footer">SignalCraft Company • Central Hub • v4.0</p>
+    <p class="login-footer">SignalCraft Company • Central Hub • v5.0 - Connected to Main Website</p>
   </div>
 </div>
-
-<!-- ADMIN PANEL - Login er pore dekhabe! -->
 <div id="adminPanel" style="display:none">
-
 <header>
-  <div class="logo">S SIGNAL<span>CRAFT</span><small>ADMIN PANEL</small></div>
+  <div class="logo">S SIGNAL<span>CRAFT</span><small>ADMIN PANEL - MAIN WEBSITE CONTROL</small></div>
   <div class="header-right">
     <span id="serverStatus">● Server: Checking...</span>
-    <span>👑 Zakir Hussain</span>
+    <span>👑 Zakir Hussain - jszakir21@gmail.com</span>
     <button id="logoutBtn">Logout</button>
   </div>
 </header>
-
 <nav class="tabs">
   <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+  <button class="tab" data-tab="mainupdate">🌐 Main Website Update</button>
   <button class="tab" data-tab="websites">🌐 Websites</button>
   <button class="tab" data-tab="pages">📄 Pages</button>
   <button class="tab" data-tab="design">🎨 Design</button>
@@ -45,8 +42,6 @@
   <button class="tab" data-tab="users">👥 Users</button>
   <button class="tab" data-tab="logs">📋 Logs</button>
 </nav>
-
-<!-- DASHBOARD -->
 <section id="tab-dashboard" class="tab-content active">
   <h2>📊 Company Dashboard - All Websites In One Place!</h2>
   <div class="stats-grid">
@@ -63,42 +58,51 @@
   </div>
   <div class="box"><h3>📋 Recent Activity</h3><div id="dashLogs">Loading...</div></div>
 </section>
-
-<!-- WEBSITES -->
+<section id="tab-mainupdate" class="tab-content">
+  <h2>🌐 Main Website Update - Ekhan Theke Main Website Bodlan!</h2>
+  <p class="hint">Ekhan theke bodlale - Main Website e sathe sathe bodle jabe! Main Website er code dhorte hobe na!</p>
+  <div class="box">
+    <h3>Main Website - Title / Subtitle / Notice</h3>
+    <label>Main Title - Hero Title:</label>
+    <input id="mainTitle" placeholder="SignalCraft - Check Any Website Security In Seconds">
+    <label>Subtitle - Hero Subtitle:</label>
+    <textarea id="mainSubtitle" rows="3" placeholder="Enter any URL and check SSL, Password, Fake Link..."></textarea>
+    <label>Notice Bar - Uporer Notice:</label>
+    <input id="mainNotice" placeholder="🔥 New: 15 Security Tools Free!">
+    <label>Hero Button Text:</label>
+    <input id="mainButton" placeholder="Start Free Security Check →">
+    <button id="saveMainUpdateBtn">Save Main Website Update ✅</button>
+    <p id="mainUpdateMsg"></p>
+  </div>
+  <div class="box"><h3>Current Main Website Content</h3><div id="currentMain">Loading...</div></div>
+</section>
 <section id="tab-websites" class="tab-content">
   <h2>🌐 Websites - Add New Website</h2>
-  <p class="hint">Future te joto website banaben - Shop, Blog, News - ekhan theke add korben! Company Server e jog hoye jabe!</p>
   <div class="box">
     <h3>Add New Website</h3>
-    <input id="newSiteId" placeholder="Site ID - e.g. shop, blog, news - space chara, choto hater">
+    <input id="newSiteId" placeholder="Site ID - e.g. shop, blog - space chara">
     <input id="newSiteName" placeholder="Site Name - e.g. SignalCraft Shop">
-    <input id="newSiteUrl" placeholder="Site URL - e.g. https://bddeveloperstudio.github.io/Shop">
-    <input id="newSiteRepo" placeholder="Repo Name - e.g. SignalCraft-Shop (optional)">
-    <input id="newSiteDesc" placeholder="Description - e.g. SignalCraft er Shop">
+    <input id="newSiteUrl" placeholder="Site URL - e.g. https://...">
+    <input id="newSiteRepo" placeholder="Repo Name - optional">
+    <input id="newSiteDesc" placeholder="Description">
     <button id="addWebsiteBtn">+ Add Website To Company ✅</button>
     <p id="addWebsiteMsg"></p>
   </div>
   <div class="box"><h3>All Websites</h3><div id="websitesList">Loading...</div></div>
 </section>
-
-<!-- PAGES -->
 <section id="tab-pages" class="tab-content">
   <h2>📄 Pages - Add New Page To Main Website</h2>
-  <p class="hint">Ekhan theke notun page banale - Main Website e sathe sathe chole asbe! Code dhorte hobe na!</p>
   <div class="box">
     <h3>Create New Page</h3>
-    <input id="newPageTitle" placeholder="Page Title - e.g. Blog, Services, Pricing">
+    <input id="newPageTitle" placeholder="Page Title - e.g. Blog, Services">
     <textarea id="newPageContent" rows="5" placeholder="Page Content - English e likhun..."></textarea>
     <button id="addPageBtn">+ Create Page ✅</button>
     <p id="addPageMsg"></p>
   </div>
   <div class="box"><h3>All Pages</h3><div id="pagesList">Loading...</div></div>
 </section>
-
-<!-- DESIGN -->
 <section id="tab-design" class="tab-content">
   <h2>🎨 Design - Change Background & Theme</h2>
-  <p class="hint">Ekhan theke Background bodlale - Main Website er Background sathe sathe bodle jabe!</p>
   <div class="box">
     <h3>Background Color</h3>
     <div class="color-row">
@@ -113,33 +117,24 @@
     <input type="color" id="customBg" value="#040818">
     <input id="customBgText" placeholder="#040818 - Custom Hex Code">
     <button id="applyBgBtn">Apply Background ✅</button>
-    <p style="margin-top:12px">Background Image URL (optional):</p>
-    <input id="bgImageUrl" placeholder="https://.../background.jpg - Khali rakhle image thakbe na">
+    <p style="margin-top:12px">Background Image URL:</p>
+    <input id="bgImageUrl" placeholder="https://.../background.jpg">
     <button id="applyBgImageBtn">Apply Image ✅</button>
     <button id="removeBgImageBtn">Remove Image ❌</button>
     <p id="designMsg"></p>
   </div>
   <div class="box"><h3>Current Design</h3><div id="currentDesign">Loading...</div></div>
 </section>
-
-<!-- TOOLS CONTROL -->
 <section id="tab-tools" class="tab-content">
   <h2>🛠️ Tools Control - ON / OFF</h2>
-  <p class="hint">Kono Tool OFF korle - Main Website e oi Tool bondho hoye jabe! User dekhte parbe na! Abar ON korle chalu hoye jabe!</p>
   <div class="box"><div id="toolsControlList">Loading...</div></div>
 </section>
-
-<!-- ADSENSE -->
 <section id="tab-ads" class="tab-content">
   <h2>📢 Google AdSense Control</h2>
-  <p class="hint">AdSense er sob kichu ekhan theke control korben! Ad ON/OFF, Client ID, Slot ID!</p>
   <div class="box">
     <h3>AdSense Settings</h3>
     <label>Ads Status:</label>
-    <select id="adsEnabled">
-      <option value="true">✅ Ads ON - Ads dekhabe</option>
-      <option value="false">❌ Ads OFF - Ads dekhabe na</option>
-    </select>
+    <select id="adsEnabled"><option value="true">✅ Ads ON</option><option value="false">❌ Ads OFF</option></select>
     <label>AdSense Client ID:</label>
     <input id="adsClient" placeholder="ca-pub-XXXXXXXXXXXXXXXX">
     <label>Ad Slot ID:</label>
@@ -147,24 +142,18 @@
     <button id="saveAdsBtn">Save AdSense Settings ✅</button>
     <p id="adsMsg"></p>
   </div>
-  <div class="box"><h3>AdSense Status</h3><div id="adsStatus">Loading...</div><p style="color:#94a3b8;font-size:13px;margin-top:10px">Tip: AdSense Approve howar jonno - Privacy, Terms, About, Contact, Disclaimer - sob thakte hobe! Main Website e sob deya ache!</p></div>
+  <div class="box"><h3>AdSense Status</h3><div id="adsStatus">Loading...</div></div>
 </section>
-
-<!-- USERS -->
 <section id="tab-users" class="tab-content">
-  <h2>👥 Users - Who Visited? Who Used Tools?</h2>
+  <h2>👥 Users</h2>
   <div class="box"><h3>Recent Visits</h3><div id="usersVisits">Loading...</div></div>
   <div class="box"><h3>Tools Used History</h3><div id="usersTools">Loading...</div></div>
 </section>
-
-<!-- LOGS -->
 <section id="tab-logs" class="tab-content">
   <h2>📋 Logs - Company Server Logs</h2>
   <div class="box"><div id="logsList">Loading...</div></div>
 </section>
-
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="firebase.js"></script>
