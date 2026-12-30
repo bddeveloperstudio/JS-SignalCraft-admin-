@@ -1,0 +1,60 @@
+/* SignalCraft Admin Panel - admin.css - PRODUCTION */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#040818;color:#fff}
+a{color:#00e5ff;text-decoration:none}
+/* LOGIN */
+#loginBox{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#00e5ff22,transparent 60%)}
+.login-card{background:#0a1226;border:1px solid #00e5ff44;border-radius:16px;padding:30px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px #00000088}
+.login-logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.login-logo span{color:#00e5ff}
+.login-sub{color:#00ff88;font-size:11px;letter-spacing:3px;margin:8px 0 18px}
+.login-card h2{font-size:22px;margin-bottom:8px}
+.login-note{color:#94a3b8;font-size:13px;margin-bottom:18px;line-height:1.6}
+.login-card input{width:100%;background:#020617;border:1px solid #1e293b;border-radius:10px;color:#fff;padding:13px;margin-bottom:12px;outline:none;font-size:15px}
+.login-card input:focus{border-color:#00e5ff}
+.login-card button{width:100%;background:linear-gradient(90deg,#00e5ff,#00ff88);border:none;padding:13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;color:#000}
+#loginError{color:#ff5555;font-size:13px;margin-top:10px;min-height:18px}
+.login-footer{color:#475569;font-size:11px;margin-top:16px}
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(4,8,24,0.95);border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:10px}
+.logo{font-size:18px;font-weight:900}
+.logo span{color:#00e5ff}
+.logo small{display:block;color:#64748b;font-size:9px;letter-spacing:2px}
+.header-right{display:flex;gap:14px;align-items:center;font-size:13px;flex-wrap:wrap}
+.header-right button{background:#ff5555;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+#serverStatus{color:#00ff88}
+/* TABS */
+.tabs{display:flex;gap:8px;padding:14px 20px;flex-wrap:wrap;background:#071122;border-bottom:1px solid #1e293b;position:sticky;top:57px;z-index:40}
+.tab{background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;padding:9px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.active{background:linear-gradient(90deg,#00e5ff,#00ff88);color:#000;border-color:transparent}
+.tab-content{display:none;max-width:1100px;margin:0 auto;padding:20px}
+.tab-content.active{display:block}
+.tab-content h2{font-size:22px;margin-bottom:12px}
+.hint{color:#94a3b8;font-size:13px;margin-bottom:16px;line-height:1.6}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat-card{border-radius:12px;padding:18px;text-align:center;border:1px solid #1e293b}
+.stat-card b{display:block;font-size:28px}
+.stat-card span{font-size:12px;color:#94a3b8}
+.stat-card.blue{background:#00e5ff11;border-color:#00e5ff33}
+.stat-card.green{background:#00ff8811;border-color:#00ff8833}
+.stat-card.cyan{background:#00e5ff11}
+.stat-card.orange{background:#ffaa0011;border-color:#ffaa0033}
+.stat-card.purple{background:#aa00ff11;border-color:#aa00ff33}
+.stat-card.pink{background:#ff008011;border-color:#ff008033}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.box{background:#0a1226;border:1px solid #1e293b;border-radius:12px;padding:18px;margin-bottom:14px}
+.box h3{color:#00e5ff;margin-bottom:12px;font-size:16px}
+.box input,.box select,.box textarea{width:100%;background:#020617;border:1px solid #1e293b;border-radius:9px;color:#fff;padding:11px;margin-bottom:10px;outline:none;font-size:14px}
+.box button{background:linear-gradient(90deg,#00e5ff,#00ff88);border:none;padding:11px 18px;border-radius:9px;font-weight:800;cursor:pointer;color:#000;font-size:14px}
+.box label{display:block;font-size:13px;color:#94a3b8;margin:8px 0 5px}
+.item{background:#020617;border:1px solid #1e293b;border-radius:9px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.item b{font-size:14px}
+.item span{font-size:12px;color:#94a3b8;display:block;margin-top:3px}
+.item button{padding:7px 12px;font-size:12px}
+.btn-red{background:#ff5555!important;color:#fff!important}
+.btn-green{background:#00ff88!important;color:#000!important}
+.color-row{display:flex;gap:10px;flex-wrap:wrap}
+.color-btn{border:2px solid #fff!important;color:#fff!important;padding:10px 14px!important;border-radius:9px!important;font-size:12px!important}
+.log-item{background:#020617;border:1px solid #1e293b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.log-item small{color:#64748b}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.tabs{top:0;position:relative}}
