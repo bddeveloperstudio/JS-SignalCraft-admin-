@@ -1,8 +1,6 @@
-/* SignalCraft Admin Panel - admin.css - PRODUCTION */
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#040818;color:#fff}
 a{color:#00e5ff;text-decoration:none}
-/* LOGIN */
 #loginBox{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#00e5ff22,transparent 60%)}
 .login-card{background:#0a1226;border:1px solid #00e5ff44;border-radius:16px;padding:30px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px #00000088}
 .login-logo{font-size:22px;font-weight:900;letter-spacing:1px}
@@ -15,7 +13,6 @@ a{color:#00e5ff;text-decoration:none}
 .login-card button{width:100%;background:linear-gradient(90deg,#00e5ff,#00ff88);border:none;padding:13px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;color:#000}
 #loginError{color:#ff5555;font-size:13px;margin-top:10px;min-height:18px}
 .login-footer{color:#475569;font-size:11px;margin-top:16px}
-/* HEADER */
 header{position:sticky;top:0;z-index:50;background:rgba(4,8,24,0.95);border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:10px}
 .logo{font-size:18px;font-weight:900}
 .logo span{color:#00e5ff}
@@ -23,8 +20,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,8,24,0.95);border-bott
 .header-right{display:flex;gap:14px;align-items:center;font-size:13px;flex-wrap:wrap}
 .header-right button{background:#ff5555;border:none;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700}
 #serverStatus{color:#00ff88}
-/* TABS */
-.tabs{display:flex;gap:8px;padding:14px 20px;flex-wrap:wrap;background:#071122;border-bottom:1px solid #1e293b;position:sticky;top:57px;z-index:40}
+.tabs{display:flex;gap:8px;padding:14px 20px;flex-wrap:wrap;background:#071122;border-bottom:1px solid #1e293b}
 .tab{background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;padding:9px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
 .tab.active{background:linear-gradient(90deg,#00e5ff,#00ff88);color:#000;border-color:transparent}
 .tab-content{display:none;max-width:1100px;margin:0 auto;padding:20px}
@@ -57,4 +53,4 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,8,24,0.95);border-bott
 .color-btn{border:2px solid #fff!important;color:#fff!important;padding:10px 14px!important;border-radius:9px!important;font-size:12px!important}
 .log-item{background:#020617;border:1px solid #1e293b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.6}
 .log-item small{color:#64748b}
-@media(max-width:700px){.two-col{grid-template-columns:1fr}.tabs{top:0;position:relative}}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
