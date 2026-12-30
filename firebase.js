@@ -1,4 +1,4 @@
-// SignalCraft Admin - firebase.js - Admin er Data Connection!
+// SignalCraft Admin - firebase.js - Main Website er Sathe Eki Firebase!
 const firebaseConfig = {
   apiKey: "AIzaSyDZyNK-zG3MYPf4bIXZLqTaFvjvf_LVgEc",
   authDomain: "js-signalcraft.firebaseapp.com",
@@ -11,8 +11,8 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
-// Company Server - Central Hub!
 const COMPANY_SERVER = "https://js-signalcraft-server.onrender.com";
-const OWNER_EMAIL = "jsakir21@gmail.com";
+const OWNER_EMAIL = "jszakir21@gmail.com";
 const ADMIN_KEY = "SignalCraft-Ostad-2026-Secret-Key";
+const SECRET_PIN = "7777";
+const MASTER_CODE = "OSTAD-7777-SIGNAL";
