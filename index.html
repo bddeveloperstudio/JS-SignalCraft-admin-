@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignalCraft Admin Panel - Owner Only</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN - 1 DORJA! -->
+<div id="loginBox">
+  <div class="login-card">
+    <div class="login-logo">S <span>SIGNALCRAFT</span></div>
+    <p class="login-sub">ADMIN PANEL - OWNER ONLY</p>
+    <h2>👑 Welcome Back, Ostad!</h2>
+    <p class="login-note">Only jsakir21@gmail.com can enter. 1 Door, 0 Window.</p>
+    <input id="adminEmail" type="email" placeholder="Owner Email - jsakir21@gmail.com">
+    <input id="adminKey" type="password" placeholder="Admin Key">
+    <button id="loginBtn">Unlock Door 🔓</button>
+    <p id="loginError"></p>
+    <p class="login-footer">SignalCraft Company • Central Hub • v4.0</p>
+  </div>
+</div>
+
+<!-- ADMIN PANEL - Login er pore dekhabe! -->
+<div id="adminPanel" style="display:none">
+
+<header>
+  <div class="logo">S SIGNAL<span>CRAFT</span><small>ADMIN PANEL</small></div>
+  <div class="header-right">
+    <span id="serverStatus">● Server: Checking...</span>
+    <span>👑 Zakir Hussain</span>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+  <button class="tab" data-tab="websites">🌐 Websites</button>
+  <button class="tab" data-tab="pages">📄 Pages</button>
+  <button class="tab" data-tab="design">🎨 Design</button>
+  <button class="tab" data-tab="tools">🛠️ Tools Control</button>
+  <button class="tab" data-tab="ads">📢 AdSense</button>
+  <button class="tab" data-tab="users">👥 Users</button>
+  <button class="tab" data-tab="logs">📋 Logs</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="tab-dashboard" class="tab-content active">
+  <h2>📊 Company Dashboard - All Websites In One Place!</h2>
+  <div class="stats-grid">
+    <div class="stat-card blue"><b id="dWebsites">0</b><span>Total Websites</span></div>
+    <div class="stat-card green"><b id="dVisits">0</b><span>Total Visits</span></div>
+    <div class="stat-card cyan"><b id="dToolsUsed">0</b><span>Total Tools Used</span></div>
+    <div class="stat-card orange"><b id="dUsers">0</b><span>Total Users</span></div>
+    <div class="stat-card purple"><b id="dOrders">0</b><span>Total Orders</span></div>
+    <div class="stat-card pink"><b id="dRevenue">0 Taka</b><span>Total Revenue</span></div>
+  </div>
+  <div class="two-col">
+    <div class="box"><h3>🌐 Your Websites</h3><div id="dashWebsites">Loading...</div></div>
+    <div class="box"><h3>🔥 Top Tools</h3><div id="dashTopTools">Loading...</div></div>
+  </div>
+  <div class="box"><h3>📋 Recent Activity</h3><div id="dashLogs">Loading...</div></div>
+</section>
+
+<!-- WEBSITES -->
+<section id="tab-websites" class="tab-content">
+  <h2>🌐 Websites - Add New Website</h2>
+  <p class="hint">Future te joto website banaben - Shop, Blog, News - ekhan theke add korben! Company Server e jog hoye jabe!</p>
+  <div class="box">
+    <h3>Add New Website</h3>
+    <input id="newSiteId" placeholder="Site ID - e.g. shop, blog, news - space chara, choto hater">
+    <input id="newSiteName" placeholder="Site Name - e.g. SignalCraft Shop">
+    <input id="newSiteUrl" placeholder="Site URL - e.g. https://bddeveloperstudio.github.io/Shop">
+    <input id="newSiteRepo" placeholder="Repo Name - e.g. SignalCraft-Shop (optional)">
+    <input id="newSiteDesc" placeholder="Description - e.g. SignalCraft er Shop">
+    <button id="addWebsiteBtn">+ Add Website To Company ✅</button>
+    <p id="addWebsiteMsg"></p>
+  </div>
+  <div class="box"><h3>All Websites</h3><div id="websitesList">Loading...</div></div>
+</section>
+
+<!-- PAGES -->
+<section id="tab-pages" class="tab-content">
+  <h2>📄 Pages - Add New Page To Main Website</h2>
+  <p class="hint">Ekhan theke notun page banale - Main Website e sathe sathe chole asbe! Code dhorte hobe na!</p>
+  <div class="box">
+    <h3>Create New Page</h3>
+    <input id="newPageTitle" placeholder="Page Title - e.g. Blog, Services, Pricing">
+    <textarea id="newPageContent" rows="5" placeholder="Page Content - English e likhun..."></textarea>
+    <button id="addPageBtn">+ Create Page ✅</button>
+    <p id="addPageMsg"></p>
+  </div>
+  <div class="box"><h3>All Pages</h3><div id="pagesList">Loading...</div></div>
+</section>
+
+<!-- DESIGN -->
+<section id="tab-design" class="tab-content">
+  <h2>🎨 Design - Change Background & Theme</h2>
+  <p class="hint">Ekhan theke Background bodlale - Main Website er Background sathe sathe bodle jabe!</p>
+  <div class="box">
+    <h3>Background Color</h3>
+    <div class="color-row">
+      <button class="color-btn" data-bg="#040818" style="background:#040818">Dark - Original</button>
+      <button class="color-btn" data-bg="#000000" style="background:#000">Pure Black</button>
+      <button class="color-btn" data-bg="#0f172a" style="background:#0f172a">Slate</button>
+      <button class="color-btn" data-bg="#1a0033" style="background:#1a0033">Purple Dark</button>
+      <button class="color-btn" data-bg="#001a1a" style="background:#001a1a">Teal Dark</button>
+      <button class="color-btn" data-bg="#1a0000" style="background:#1a0000">Red Dark</button>
+    </div>
+    <p style="margin-top:12px">Custom Color:</p>
+    <input type="color" id="customBg" value="#040818">
+    <input id="customBgText" placeholder="#040818 - Custom Hex Code">
+    <button id="applyBgBtn">Apply Background ✅</button>
+    <p style="margin-top:12px">Background Image URL (optional):</p>
+    <input id="bgImageUrl" placeholder="https://.../background.jpg - Khali rakhle image thakbe na">
+    <button id="applyBgImageBtn">Apply Image ✅</button>
+    <button id="removeBgImageBtn">Remove Image ❌</button>
+    <p id="designMsg"></p>
+  </div>
+  <div class="box"><h3>Current Design</h3><div id="currentDesign">Loading...</div></div>
+</section>
+
+<!-- TOOLS CONTROL -->
+<section id="tab-tools" class="tab-content">
+  <h2>🛠️ Tools Control - ON / OFF</h2>
+  <p class="hint">Kono Tool OFF korle - Main Website e oi Tool bondho hoye jabe! User dekhte parbe na! Abar ON korle chalu hoye jabe!</p>
+  <div class="box"><div id="toolsControlList">Loading...</div></div>
+</section>
+
+<!-- ADSENSE -->
+<section id="tab-ads" class="tab-content">
+  <h2>📢 Google AdSense Control</h2>
+  <p class="hint">AdSense er sob kichu ekhan theke control korben! Ad ON/OFF, Client ID, Slot ID!</p>
+  <div class="box">
+    <h3>AdSense Settings</h3>
+    <label>Ads Status:</label>
+    <select id="adsEnabled">
+      <option value="true">✅ Ads ON - Ads dekhabe</option>
+      <option value="false">❌ Ads OFF - Ads dekhabe na</option>
+    </select>
+    <label>AdSense Client ID:</label>
+    <input id="adsClient" placeholder="ca-pub-XXXXXXXXXXXXXXXX">
+    <label>Ad Slot ID:</label>
+    <input id="adsSlot" placeholder="XXXXXXXXXX">
+    <button id="saveAdsBtn">Save AdSense Settings ✅</button>
+    <p id="adsMsg"></p>
+  </div>
+  <div class="box"><h3>AdSense Status</h3><div id="adsStatus">Loading...</div><p style="color:#94a3b8;font-size:13px;margin-top:10px">Tip: AdSense Approve howar jonno - Privacy, Terms, About, Contact, Disclaimer - sob thakte hobe! Main Website e sob deya ache!</p></div>
+</section>
+
+<!-- USERS -->
+<section id="tab-users" class="tab-content">
+  <h2>👥 Users - Who Visited? Who Used Tools?</h2>
+  <div class="box"><h3>Recent Visits</h3><div id="usersVisits">Loading...</div></div>
+  <div class="box"><h3>Tools Used History</h3><div id="usersTools">Loading...</div></div>
+</section>
+
+<!-- LOGS -->
+<section id="tab-logs" class="tab-content">
+  <h2>📋 Logs - Company Server Logs</h2>
+  <div class="box"><div id="logsList">Loading...</div></div>
+</section>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="firebase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
